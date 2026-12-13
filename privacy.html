@@ -1,58 +1,181 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy · Kynetik</title>
-  <meta name="robots" content="noindex" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <style>
-    :root { --bg: #0F0F0F; --text: #fff; --muted: rgba(255,255,255,.68); --accent: #A39DFF; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-    main { max-width: 680px; margin: 0 auto; padding: 48px 16px 80px; }
-    a { color: var(--accent); }
-    .back { display: inline-block; margin-bottom: 32px; text-decoration: none; font-weight: 600; }
-    h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -.03em; line-height: 1.05; margin: 0 0 8px; }
-    h2 { font-size: 18px; margin: 32px 0 8px; }
-    p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
-    .small { font-size: 14px; }
-  </style>
+  <title>Privacyverklaring — Kynetik</title>
+  <meta name="description" content="Lees hoe Kynetik omgaat met je persoonsgegevens: welke gegevens we verwerken, waarom, hoe lang en wat je rechten zijn." />
+  <link rel="icon" href="brand/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="brand/icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="brand/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F5F4F0" />
+  <meta property="og:title" content="Privacyverklaring — Kynetik" />
+  <meta property="og:image" content="https://kynetik.nl/brand/social/og-image-1200x630.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('kynetik-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main>
-    <a class="back" href="./">← Terug naar de bal</a>
-    <h1>Privacy</h1>
-    <p class="small">Voor de coming soon-pagina van kynetik.nl · bijgewerkt 26 november 2026</p>
+  <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
-    <h2>Wie zijn wij</h2>
-    <!-- TODO: vestigingsadres en KvK-nummer toevoegen zodra bekend -->
-    <p>Kynetik (Djahmar en Dante) is verantwoordelijk voor de gegevens op deze pagina. Vragen? Mail <a href="mailto:info@kynetik.nl">info@kynetik.nl</a>.</p>
+  <header class="nav">
+    <div class="nav-pill glass">
+      <a href="index.html" class="logo" aria-label="Kynetik, naar home"><span class="wordmark">kynet<span class="idot zip">ı</span>k</span></a>
+      <nav class="nav-links" aria-label="Hoofdmenu">
+        <a href="index.html#feed">Werk</a>
+        <a href="index.html#werkwijze">Werkwijze</a>
+        <a href="index.html#prijs">Prijs</a>
+        <a href="index.html#team">Over ons</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Wissel tussen donker en licht"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+        <a href="plan.html" class="btn btn-primary">Even sparren?</a>
+      </div>
+    </div>
+  </header>
 
-    <h2>Wat we bewaren</h2>
-    <ul>
-      <li><strong>Scorebord:</strong> de naam die je zelf invult en je score. De top 10 is voor iedereen zichtbaar, dus kies gerust een bijnaam.</li>
-      <li><strong>"Mail me als we live gaan":</strong> alleen als je zelf je mailadres invult en op de knop drukt. We bewaren je mailadres, je naam en score van het scorebord (als je die had ingevuld) en het moment van aanmelden.</li>
-      <li><strong>Spambeveiliging:</strong> een versleutelde (gehashte) versie van je IP-adres, maximaal één uur, zodat niemand het formulier kan bestoken.</li>
-      <li><strong>In je eigen browser:</strong> je record, je naam en of je al bent aangemeld, zodat je dat niet opnieuw hoeft in te vullen. Dit blijft op je eigen apparaat.</li>
-    </ul>
+  <main class="legal" id="top">
+    <div class="wrap legal-wrap">
+      <span class="label">Privacy</span>
+      <h1>Privacy&shy;verklaring</h1>
+      <p class="legal-meta">Laatst bijgewerkt: 13 december 2026</p>
+      <p class="legal-intro">We gaan zorgvuldig om met je gegevens. Hieronder lees je welke gegevens we verzamelen, waarom, hoe lang we ze bewaren en wat je rechten zijn. Kort samengevat: we verzamelen alleen wat nodig is om met je samen te werken, we verkopen niets en we gebruiken geen tracking.</p>
+      <nav class="legal-toc glass" aria-label="Inhoud"><strong>Inhoud</strong><ol><li><a href="#wie">Wie we zijn</a></li><li><a href="#gegevens">Welke gegevens</a></li><li><a href="#doelen">Waarvoor en op welke grond</a></li><li><a href="#bewaren">Hoe lang we bewaren</a></li><li><a href="#derden">Met wie we delen</a></li><li><a href="#cookies">Cookies en externe media</a></li><li><a href="#beveiliging">Beveiliging</a></li><li><a href="#rechten">Jouw rechten</a></li><li><a href="#klacht">Een klacht indienen</a></li><li><a href="#wijzigingen">Wijzigingen</a></li></ol></nav>
 
-    <h2>Waarvoor</h2>
-    <p>Je mailadres gebruiken we alleen om je te laten weten dat onze site live is, en als iemand je record op het scorebord verbreekt. Niet voor iets anders, en we verkopen of delen het met niemand.</p>
-    <p>We doen dit op basis van jouw toestemming. Die kun je altijd intrekken.</p>
+      <h2 id="wie">1. Wie we zijn</h2>
+      <p>Kynetik is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in deze verklaring.</p>
+      <p><strong>Kynetik</strong><br>Liendenlaan 51, 4006 CB Tiel<br>KvK 42240062<br>BTW NL870343865B01<br>E-mail: <a href="mailto:info@kynetik.nl">info@kynetik.nl</a></p>
 
-    <h2>Hoe lang</h2>
-    <ul>
-      <li>Je mailadres: tot je je afmeldt, en uiterlijk 12 maanden nadat de site live is gegaan.</li>
-      <li>Scorebord: zolang deze coming soon-pagina bestaat.</li>
-    </ul>
+      <h2 id="gegevens">2. Welke gegevens we verwerken</h2>
+      <ul>
+        <li><strong>Contactformulier en e-mail:</strong> naam, bedrijfsnaam, e-mailadres, telefoonnummer en wat je ons schrijft. We bewaren je bericht ook op onze eigen server, zodat het niet kwijtraakt als een mail niet aankomt.</li>
+        <li><strong>HYROX-aanvraag:</strong> naam, e-mailadres, telefoonnummer, de race en datum waar je aan meedoet, je deelnamecategorie en starttijd, je muziekkeuze en eventuele opmerkingen.</li>
+        <li><strong>Een call plannen:</strong> naam, e-mailadres, het gekozen moment en eventuele opmerkingen die je bij de afspraak achterlaat.</li>
+        <li><strong>Als je klant bent:</strong> contact- en factuurgegevens, afspraken over de opdracht en onze correspondentie.</li>
+        <li><strong>Opnames:</strong> beeld en geluid van mensen die meewerken aan een productie, zoals medewerkers of klanten van onze opdrachtgever.</li>
+        <li><strong>Technische gegevens:</strong> je IP-adres en browsergegevens, voor zover nodig om de website te tonen.</li>
+      </ul>
 
-    <h2>Afmelden en je rechten</h2>
-    <p>Mail <a href="mailto:info@kynetik.nl?subject=Afmelden">info@kynetik.nl</a> met "afmelden", of klik op de afmeldlink in onze mail. Je kunt ons ook vragen welke gegevens we van je hebben, ze te verbeteren of te verwijderen (ook je naam op het scorebord). Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+      <h2 id="doelen">3. Waarvoor en op welke grond</h2>
+      <div class="table-scroll"><table class="legal-table">
+        <thead><tr><th>Doel</th><th>Grondslag (AVG)</th></tr></thead>
+        <tbody>
+          <tr><td>Je vraag beantwoorden en een kennismaking plannen</td><td>Gerechtvaardigd belang en stappen vóór een overeenkomst</td></tr>
+          <tr><td>De opdracht uitvoeren, plannen en opleveren</td><td>Uitvoering van de overeenkomst</td></tr>
+          <tr><td>Facturen versturen en de administratie bijhouden</td><td>Wettelijke verplichting</td></tr>
+          <tr><td>Opnemen en publiceren van mensen in video's</td><td>Toestemming van de gefilmde persoon (vastgelegd in een quitclaim) of afspraken met de opdrachtgever</td></tr>
+          <tr><td>Video's van YouTube tonen op de site</td><td>Toestemming via de cookiebanner</td></tr>
+        </tbody>
+      </table></div>
 
-    <h2>Externe diensten</h2>
-    <p>De lettertypes komen van Google Fonts; daarbij ziet Google je IP-adres. Deze pagina draait bij onze hostingpartij Cloud86 in Nederland. We gebruiken geen analytics, advertenties of trackingcookies.</p>
+      <h2 id="bewaren">4. Hoe lang we gegevens bewaren</h2>
+      <ul>
+        <li><strong>Contactaanvragen</strong> zonder vervolg: tot één jaar na het laatste contact.</li>
+        <li><strong>Klantgegevens:</strong> zolang we samenwerken en tot twee jaar daarna.</li>
+        <li><strong>Facturen en administratie:</strong> zeven jaar, vanwege de fiscale bewaarplicht.</li>
+        <li><strong>Ruwe opnames en projectbestanden:</strong> zes maanden na oplevering, tenzij anders afgesproken. Opgeleverde video's blijven bestaan zolang ze gepubliceerd mogen worden.</li>
+      </ul>
+
+      <h2 id="derden">5. Met wie we gegevens delen</h2>
+      <p>We verkopen je gegevens nooit. We delen ze alleen met partijen die ons helpen de dienst te leveren, en alleen voor zover dat nodig is. Met verwerkers sluiten we waar nodig een verwerkersovereenkomst.</p>
+      <ul>
+        <li><strong>Hosting van de website</strong> en onze <strong>e-mailprovider</strong>.</li>
+        <li><strong>Cal.com</strong> voor het plannen van calls.</li>
+                <li><strong>Boekhoudsoftware</strong> en onze <strong>boekhouder</strong> voor de administratie.</li>
+        <li><strong>Google Fonts</strong> voor de lettertypes op de site; daarbij ziet Google je IP-adres.</li>
+        <li><strong>YouTube (Google)</strong>, alleen als je video's toestaat.</li>
+      </ul>
+      <p>Sommige van deze partijen zitten buiten de Europese Economische Ruimte, vooral in de Verenigde Staten. Doorgifte gebeurt dan op basis van het EU-VS Data Privacy Framework of standaardcontractbepalingen van de Europese Commissie.</p>
+
+      <h2 id="cookies">6. Cookies en externe media</h2>
+      <p>We gebruiken geen analytics, advertentiecookies of andere tracking. De site bewaart alleen twee kleine voorkeuren in je browser. Video's van YouTube laden pas als je daar toestemming voor geeft.</p>
+      <div class="table-scroll"><table class="legal-table">
+        <thead><tr><th>Naam</th><th>Waarvoor</th><th>Bewaard</th><th>Soort</th></tr></thead>
+        <tbody>
+          <tr><td>kynetik-consent</td><td>Onthoudt je keuze in de cookiebanner</td><td>Tot je hem wist</td><td>Noodzakelijk</td></tr>
+          <tr><td>kynetik-theme</td><td>Onthoudt of je de site licht of donker wil zien</td><td>Tot je hem wist</td><td>Noodzakelijk</td></tr>
+          <tr><td>YouTube-cookies</td><td>Video's afspelen; YouTube kan je kijkgedrag volgen</td><td>Volgens het beleid van Google</td><td>Externe media, alleen met toestemming</td></tr>
+          <tr><td>Cal.com</td><td>De agenda tonen en je afspraak vastleggen, alleen op de planpagina</td><td>Volgens het beleid van Cal.com</td><td>Functioneel</td></tr>
+        </tbody>
+      </table></div>
+      <p>Je kunt je keuze altijd aanpassen via <a href="#" data-cookie-settings>Cookie-instellingen</a>, onderaan elke pagina.</p>
+
+      <h2 id="beveiliging">7. Beveiliging</h2>
+      <p>We nemen passende maatregelen om je gegevens te beschermen tegen verlies en misbruik. De site draait via een beveiligde verbinding (https), accounts zijn beveiligd met sterke wachtwoorden en tweestapsverificatie, en alleen wie de gegevens nodig heeft voor het werk kan erbij.</p>
+
+      <h2 id="rechten">8. Jouw rechten</h2>
+      <p>Je hebt het recht om je gegevens in te zien, te laten corrigeren of verwijderen, de verwerking te laten beperken, bezwaar te maken en je gegevens over te laten dragen. Heb je toestemming gegeven, dan kun je die altijd intrekken. Stuur je verzoek naar <a href="mailto:info@kynetik.nl">info@kynetik.nl</a>. We reageren binnen een maand en kunnen je vragen je identiteit te bevestigen.</p>
+      <p>Sta je in een video die we hebben gemaakt en wil je dat die niet langer gebruikt wordt? Neem dan contact met ons op, dan zoeken we samen met de opdrachtgever een oplossing.</p>
+
+      <h2 id="klacht">9. Een klacht indienen</h2>
+      <p>Ben je niet tevreden over hoe we met je gegevens omgaan, laat het ons dan eerst weten. Je hebt daarnaast altijd het recht om een klacht in te dienen bij de <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+
+      <h2 id="wijzigingen">10. Wijzigingen</h2>
+      <p>We passen deze verklaring aan als onze werkwijze of de wet verandert. De datum bovenaan laat zien wanneer dat voor het laatst gebeurde.</p>
+    </div>
   </main>
+
+  
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo" aria-label="Kynetik, naar home"><span class="wordmark">kynet<span class="idot">ı</span>k</span></a>
+          <p>Kynetik maakt video's voor merken en bedrijven: reels, brand films, testimonials en aftermovies. Van idee en draaidag tot montage.</p>
+          <address>
+            Kynetik<br>
+            Liendenlaan 51<br>
+            4006 CB Tiel<br>
+            <a href="mailto:info@kynetik.nl">info@kynetik.nl</a>
+          </address>
+        </div>
+        <div>
+          <h2 class="footer-h">Diensten</h2>
+          <ul>
+            <li>Reels &amp; shorts</li>
+            <li>Bedrijfsfilm &amp; brand film</li>
+            <li>Testimonial video's</li>
+            <li>Aftermovies &amp; eventvideo</li>
+            <li><a href="hyrox.html">HYROX-film</a></li>
+            <li>Productvideo's</li>
+            <li>Social media ads</li>
+            <li>Videostrategie</li>
+          </ul>
+        </div>
+        <nav aria-label="Kynetik">
+          <h2 class="footer-h">Kynetik</h2>
+          <ul>
+            <li><a href="index.html#feed">Werk</a></li>
+            <li><a href="index.html#werkwijze">Werkwijze</a></li>
+            <li><a href="index.html#team">Over ons</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="plan.html">Plan een strategiecall</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="footer-h">Volg ons</h2>
+          <ul>
+            <li><a href="https://www.instagram.com/kynetik.media/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/kynetikmedia/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+          <h2 class="footer-h" style="margin-top:28px">Werkgebied</h2>
+          <p>Videoproductie op locatie, in heel Nederland.</p>
+        </div>
+      </div>
+      <div class="footer-row">
+        <span>© <span data-year>2026</span> Kynetik vof · KvK 42240062 · BTW NL870343865B01</span>
+        <span class="footer-legal"><a href="privacy.html">Privacyverklaring</a><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="#" data-cookie-settings>Cookie-instellingen</a><a href="#top">Terug naar boven</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>

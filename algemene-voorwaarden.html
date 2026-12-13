@@ -1,71 +1,55 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Algemene voorwaarden · Kynetik</title>
-  <meta name="description" content="Algemene voorwaarden van Kynetik vof voor video, foto, content, DTP en webdesign.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <style>
-    :root { --bg: #0F0F0F; --text: #fff; --muted: rgba(255,255,255,.68); --accent: #A39DFF; --line: rgba(255,255,255,.12); }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-    main { max-width: 720px; margin: 0 auto; padding: 48px 16px 80px; }
-    a { color: var(--accent); }
-    .back { display: inline-block; margin-bottom: 32px; text-decoration: none; font-weight: 600; }
-    h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -.03em; line-height: 1.05; margin: 0 0 8px; }
-    h2 { font-size: 18px; margin: 36px 0 8px; }
-    p, li { color: var(--muted); }
-    ol { padding-left: 22px; margin: 0; }
-    ol li { margin: 0 0 8px; }
-    ol ol { list-style: lower-alpha; margin-top: 6px; }
-    strong { color: var(--text); font-weight: 600; }
-    .small { font-size: 14px; }
-    .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 24px 0 8px; }
-    .card p { margin: 0; }
-    nav.toc { columns: 2; column-gap: 24px; font-size: 14px; margin: 24px 0 0; }
-    nav.toc a { display: block; text-decoration: none; padding: 2px 0; }
-    @media (max-width: 560px) { nav.toc { columns: 1; } }
-    @media print {
-      :root { --bg: #fff; --text: #111; --muted: #333; --accent: #4b44c9; --line: #ccc; }
-      .back, nav.toc { display: none; }
-      main { max-width: none; padding: 0; }
-      h2 { break-after: avoid; }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algemene voorwaarden — Kynetik</title>
+  <meta name="description" content="Algemene voorwaarden van Kynetik vof voor video, foto, content, DTP en webdesign." />
+  <link rel="icon" href="brand/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="brand/icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="brand/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F5F4F0" />
+  <meta property="og:title" content="Algemene voorwaarden — Kynetik" />
+  <meta property="og:image" content="https://kynetik.nl/brand/social/og-image-1200x630.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('kynetik-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main>
-    <a class="back" href="./">← Terug naar de bal</a>
-    <h1>Algemene voorwaarden</h1>
-    <p class="small">Kynetik vof · versie 1.0 · geldig vanaf 4 december 2026</p>
+  <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
-    <div class="card">
-      <p><strong>Kynetik vof</strong>, Liendenlaan 51, 4006 CB Tiel · KvK 42240062 · <a href="mailto:info@kynetik.nl">info@kynetik.nl</a> · <a href="https://kynetik.nl">kynetik.nl</a></p>
+  <header class="nav">
+    <div class="nav-pill glass">
+      <a href="index.html" class="logo" aria-label="Kynetik, naar home"><span class="wordmark">kynet<span class="idot zip">ı</span>k</span></a>
+      <nav class="nav-links" aria-label="Hoofdmenu">
+        <a href="index.html#feed">Werk</a>
+        <a href="index.html#werkwijze">Werkwijze</a>
+        <a href="index.html#prijs">Prijs</a>
+        <a href="index.html#team">Over ons</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Wissel tussen donker en licht"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+        <a href="plan.html" class="btn btn-primary">Even sparren?</a>
+      </div>
     </div>
+  </header>
 
-    <nav class="toc" aria-label="Inhoud">
-      <a href="#a1">1. Begrippen</a>
-      <a href="#a2">2. Geldigheid</a>
-      <a href="#a3">3. Offertes en opdracht</a>
-      <a href="#a4">4. Bedenktijd voor consumenten</a>
-      <a href="#a5">5. Uitvoering van de opdracht</a>
-      <a href="#a6">6. Wat we van de opdrachtgever nodig hebben</a>
-      <a href="#a7">7. Verzetten en annuleren</a>
-      <a href="#a8">8. Oplevering en revisies</a>
-      <a href="#a9">9. Meerwerk</a>
-      <a href="#a10">10. Prijzen en betaling</a>
-      <a href="#a11">11. Abonnementen</a>
-      <a href="#a12">12. Auteursrecht en gebruiksrecht</a>
-      <a href="#a13">13. Gebruik voor eigen promotie</a>
-      <a href="#a14">14. Bewaren van beeldmateriaal</a>
-      <a href="#a15">15. Klachten</a>
-      <a href="#a16">16. Aansprakelijkheid</a>
-      <a href="#a17">17. Overmacht</a>
-      <a href="#a18">18. Privacy en vertrouwelijkheid</a>
-      <a href="#a19">19. Toepasselijk recht en geschillen</a>
-      <a href="#a20">20. Wijzigingen</a>
-    </nav>
+  <main class="legal" id="top">
+    <div class="wrap legal-wrap">
+      <span class="label">Voorwaarden</span>
+      <h1>Algemene voorwaarden</h1>
+    <p class="legal-meta">Kynetik vof · versie 1.0 · geldig vanaf 4 december 2026</p>
+
+    <p class="legal-intro"><strong>Kynetik vof</strong>, Liendenlaan 51, 4006 CB Tiel · KvK 42240062 · BTW NL870343865B01 · <a href="mailto:info@kynetik.nl">info@kynetik.nl</a> · <a href="https://kynetik.nl">kynetik.nl</a></p>
+
+    <nav class="legal-toc glass" aria-label="Inhoud"><strong>Inhoud</strong><ol><li><a href="#a1">Begrippen</a></li><li><a href="#a2">Geldigheid</a></li><li><a href="#a3">Offertes en opdracht</a></li><li><a href="#a4">Bedenktijd voor consumenten</a></li><li><a href="#a5">Uitvoering van de opdracht</a></li><li><a href="#a6">Wat we van de opdrachtgever nodig hebben</a></li><li><a href="#a7">Verzetten en annuleren</a></li><li><a href="#a8">Oplevering en revisies</a></li><li><a href="#a9">Meerwerk</a></li><li><a href="#a10">Prijzen en betaling</a></li><li><a href="#a11">Abonnementen</a></li><li><a href="#a12">Auteursrecht en gebruiksrecht</a></li><li><a href="#a13">Gebruik voor eigen promotie</a></li><li><a href="#a14">Bewaren van beeldmateriaal</a></li><li><a href="#a15">Klachten</a></li><li><a href="#a16">Aansprakelijkheid</a></li><li><a href="#a17">Overmacht</a></li><li><a href="#a18">Privacy en vertrouwelijkheid</a></li><li><a href="#a19">Toepasselijk recht en geschillen</a></li><li><a href="#a20">Wijzigingen</a></li></ol></nav>
 
     <h2 id="a1">1. Begrippen</h2>
     <ol>
@@ -236,7 +220,63 @@
       <li>De meest recente versie staat altijd op <a href="https://kynetik.nl/algemene-voorwaarden.html">kynetik.nl/algemene-voorwaarden.html</a>.</li>
     </ol>
 
-    <p class="small" style="margin-top:40px">Vragen over deze voorwaarden? Mail <a href="mailto:info@kynetik.nl">info@kynetik.nl</a>.</p>
+    <p style="margin-top:40px">Vragen over deze voorwaarden? Mail <a href="mailto:info@kynetik.nl">info@kynetik.nl</a>.</p>
+    </div>
   </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo" aria-label="Kynetik, naar home"><span class="wordmark">kynet<span class="idot">ı</span>k</span></a>
+          <p>Kynetik maakt video's voor merken en bedrijven: reels, brand films, testimonials en aftermovies. Van idee en draaidag tot montage.</p>
+          <address>
+            Kynetik<br>
+            Liendenlaan 51<br>
+            4006 CB Tiel<br>
+            <a href="mailto:info@kynetik.nl">info@kynetik.nl</a>
+          </address>
+        </div>
+        <div>
+          <h2 class="footer-h">Diensten</h2>
+          <ul>
+            <li>Reels &amp; shorts</li>
+            <li>Bedrijfsfilm &amp; brand film</li>
+            <li>Testimonial video's</li>
+            <li>Aftermovies &amp; eventvideo</li>
+            <li><a href="hyrox.html">HYROX-film</a></li>
+            <li>Productvideo's</li>
+            <li>Social media ads</li>
+            <li>Videostrategie</li>
+          </ul>
+        </div>
+        <nav aria-label="Kynetik">
+          <h2 class="footer-h">Kynetik</h2>
+          <ul>
+            <li><a href="index.html#feed">Werk</a></li>
+            <li><a href="index.html#werkwijze">Werkwijze</a></li>
+            <li><a href="index.html#team">Over ons</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="plan.html">Plan een strategiecall</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="footer-h">Volg ons</h2>
+          <ul>
+            <li><a href="https://www.instagram.com/kynetik.media/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/kynetikmedia/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+          <h2 class="footer-h" style="margin-top:28px">Werkgebied</h2>
+          <p>Videoproductie op locatie, in heel Nederland.</p>
+        </div>
+      </div>
+      <div class="footer-row">
+        <span>© <span data-year>2026</span> Kynetik vof · KvK 42240062 · BTW NL870343865B01</span>
+        <span class="footer-legal"><a href="privacy.html">Privacyverklaring</a><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="#" data-cookie-settings>Cookie-instellingen</a><a href="#top">Terug naar boven</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>

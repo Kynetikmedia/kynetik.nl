@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan een strategiecall — Kynetik</title>
+  <meta name="description" content="Plan een gratis strategiecall van 30 minuten met Kynetik. We kijken naar je doelen en adviseren welke video's en kanalen het meeste opleveren." />
+  <link rel="icon" href="brand/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="brand/icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="brand/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F5F4F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('kynetik-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- Bewust een kale nav: op een conversiepagina wil je zo min mogelijk uitwegen -->
+  <header class="nav">
+    <div class="nav-pill glass">
+      <a href="index.html" class="logo" aria-label="Kynetik, naar home"><span class="wordmark">kynet<span class="idot zip">ı</span>k</span></a>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Wissel tussen donker en licht"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+        <a href="index.html" class="btn btn-glass">← Terug</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="plan">
+    <div class="wrap plan-grid">
+      <div class="plan-copy">
+        <span class="label" data-reveal>Gratis · 30 minuten · online</span>
+        <h1 data-split>Plan je <span class="serif gradient-text">strategiecall</span></h1>
+        <p class="plan-lead" data-reveal>Kies een moment dat jou uitkomt. We kijken samen naar je doelen en je laat met een concreet plan van ons gesprek weg, ook als je niet met ons verder gaat.</p>
+
+        <ul class="benefits glass" data-reveal>
+          <li><span>1</span><span><strong>Je groeidoel scherp</strong><small>Meer bereik, nieuwe klanten of een sterker merk: wat wil jij bereiken?</small></span></li>
+          <li><span>2</span><span><strong>Advies over je mediamix</strong><small>Welke video's, op welke kanalen, in welke fase van de klantreis.</small></span></li>
+          <li><span>3</span><span><strong>Een eerlijke inschatting</strong><small>Wat het kost, wat het oplevert en hoe snel je resultaat ziet.</small></span></li>
+        </ul>
+        <div class="host" data-reveal>
+          <span class="avatars"><span>D</span><span>D</span></span>
+          <p>Je spreekt met <strong>Djahmar</strong> of <strong>Dante</strong>.<br>Geen salespraatje, gewoon een goed gesprek.</p>
+        </div>
+      </div>
+
+      <!-- Cal.com: kynetik/kennismaking -->
+      <div class="cal-card glass" data-reveal data-reveal-delay="1">
+        <div id="cal-inline">
+          <div class="cal-fallback">
+            <p>De agenda wordt geladen…</p>
+            <p>Lukt het niet? Mail ons op <a href="mailto:info@kynetik.nl">info@kynetik.nl</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <span>© <span data-year>2026</span> Kynetik · KvK 42240062 · BTW NL870343865B01</span>
+        <span class="footer-legal"><a href="mailto:info@kynetik.nl">info@kynetik.nl</a><a href="privacy.html">Privacyverklaring</a><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="#" data-cookie-settings>Cookie-instellingen</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+
+    (function () {
+      var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      Cal("init", "strategiecall", { origin: "https://app.cal.com" });
+      Cal.ns.strategiecall("inline", {
+        elementOrSelector: "#cal-inline",
+        calLink: "kynetik/kennismaking",
+        layout: "month_view",
+        config: { layout: "month_view", theme: theme }
+      });
+      Cal.ns.strategiecall("ui", {
+        theme: theme,
+        hideEventTypeDetails: false,
+        layout: "month_view",
+        cssVarsPerTheme: { light: { "cal-brand": "#6C63FF" }, dark: { "cal-brand": "#6C63FF" } }
+      });
+    })();
+  </script>
+</body>
+</html>

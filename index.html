@@ -1,483 +1,601 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Kynetik · Binnenkort live</title>
-  <meta name="description" content="Kynetik maakt video die beweegt. Onze site wordt nog gebouwd, kom snel terug." />
-  <meta name="theme-color" content="#0F0F0F" />
-  <meta name="author" content="Kynetik" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta property="og:title" content="Kynetik · Binnenkort live" />
-  <meta property="og:description" content="Kynetik maakt video die beweegt. Onze site wordt nog gebouwd." />
-  <meta property="og:image" content="https://kynetik.nl/og-image.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kynetik — Video die mensen raakt</title>
+  <meta name="description" content="Kynetik maakt video's voor merken en bedrijven: reels, bedrijfsfilms, testimonials en aftermovies. Uit één shoot per maand, met video waar mensen iets bij voelen." />
+  <link rel="icon" href="brand/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="brand/icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="brand/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F5F4F0" />
+  <meta property="og:title" content="Kynetik — Video die mensen raakt" />
+  <meta property="og:image" content="https://kynetik.nl/brand/social/og-image-1200x630.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --purple: #6C63FF; --lavender: #A78BFA;
-      --bg: #0F0F0F; --text: #fff; --muted: rgba(255,255,255,.64); --faint: rgba(255,255,255,.38);
-      --glass: rgba(255,255,255,.055); --glass-border: rgba(255,255,255,.13);
-      --ease: cubic-bezier(.2,.8,.2,1);
-      --gutter: clamp(16px, 4vw, 48px);
-    }
-    * { box-sizing: border-box; margin: 0; }
-    html, body { height: 100%; }
-    body {
-      background: var(--bg); color: var(--text);
-      font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
-      overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none;
-    }
-
-    /* Paarse gloed op de achtergrond */
-    .orbs { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-    .orbs span { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(40px); opacity: .55; }
-    .orbs span:nth-child(1) { background: radial-gradient(circle, rgba(108,99,255,.55), transparent 65%); top: -30vmax; left: -22vmax; animation: d1 26s ease-in-out infinite alternate; }
-    .orbs span:nth-child(2) { background: radial-gradient(circle, rgba(167,139,250,.35), transparent 65%); bottom: -38vmax; right: -26vmax; animation: d2 32s ease-in-out infinite alternate; }
-    @keyframes d1 { to { transform: translate(14vmax, 10vmax); } }
-    @keyframes d2 { to { transform: translate(-12vmax, -8vmax); } }
-
-    canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; cursor: default; }
-    canvas.over-ball { cursor: pointer; }
-
-    .ui { position: fixed; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; padding: max(20px, env(safe-area-inset-top)) var(--gutter) max(20px, env(safe-area-inset-bottom)); }
-    .ui a, .ui button { pointer-events: auto; }
-
-    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .logo { height: 26px; width: auto; display: block; }
-    .mail { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 18px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: color .2s, border-color .2s; }
-    .mail:hover { color: #fff; border-color: rgba(167,139,250,.6); }
-
-    .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 980px; }
-    .label { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #A39DFF; margin-bottom: 22px; }
-    .label i { width: 8px; height: 8px; border-radius: 50%; background: #FF4D6D; box-shadow: 0 0 12px #FF4D6D; animation: blink 1.4s steps(2) infinite; }
-    @keyframes blink { 50% { opacity: .2; } }
-    h1 { font-size: clamp(46px, 9.5vw, 128px); font-weight: 800; letter-spacing: -.045em; line-height: .95; }
-    h1 em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-style: italic; letter-spacing: -.01em; padding-right: .06em;
-      background: linear-gradient(135deg, var(--purple), var(--lavender)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { margin-top: 24px; color: var(--muted); font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; max-width: 40ch; }
-
-    footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
-    .game { display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-    .score { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 28px; min-width: 2ch; text-align: center; letter-spacing: -.03em; transition: transform .15s var(--ease); }
-    .score.pop { transform: scale(1.35); color: var(--lavender); }
-    .game small { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; }
-    .game small b { color: #fff; font-weight: 600; }
-    .copy { font-size: 13px; color: var(--faint); }
-
-    /* Meldingen van het spelletje: tekstballon boven de score, nooit over de kop */
-    .game { position: relative; }
-    .toast { position: absolute; left: 0; bottom: calc(100% + 12px); transform: translateY(8px) scale(.9); transform-origin: 24px 100%; opacity: 0; pointer-events: none;
-      padding: 10px 16px; border-radius: 18px 18px 18px 6px; background: linear-gradient(135deg, var(--purple), var(--lavender)); color: #fff;
-      font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 10px 30px rgba(108,99,255,.35);
-      transition: opacity .25s, transform .35s var(--ease); }
-    .toast.show { opacity: 1; transform: none; }
-
-    /* Highscores: knop naast de score en een glazen paneel erboven */
-    .footer-left { position: relative; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .board-btn { font: inherit; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; padding: 12px 16px; border-radius: 999px;
-      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: border-color .2s; }
-    .board-btn:hover, .board-btn[aria-expanded="true"] { border-color: rgba(167,139,250,.6); }
-    .board-btn[hidden] { display: none; }
-    .panel { pointer-events: auto; position: absolute; left: 0; bottom: calc(100% + 12px); width: min(340px, calc(100vw - 2 * var(--gutter)));
-      padding: 18px; border-radius: 24px; background: rgba(20,20,28,.82); border: 1px solid var(--glass-border);
-      backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
-    .panel[hidden] { display: none; }
-    .panel h3 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #A39DFF; margin-bottom: 10px; }
-    .panel p { font-size: 14px; color: var(--muted); line-height: 1.45; }
-    .panel p b { color: #fff; }
-    .save { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .save[hidden] { display: none; }
-    .save .row { display: flex; gap: 8px; margin-top: 10px; }
-    .save input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: #fff; padding: 10px 14px; border-radius: 999px;
-      background: rgba(255,255,255,.06); border: 1px solid var(--glass-border); outline: none; user-select: text; -webkit-user-select: text; }
-    .save input:focus { border-color: var(--lavender); }
-    .save button[type=submit] { font: inherit; font-size: 14px; font-weight: 700; color: #fff; padding: 10px 16px; border: 0; border-radius: 999px; cursor: pointer;
-      background: linear-gradient(135deg, var(--purple), var(--lavender)); }
-    .save button[type=submit]:disabled { opacity: .5; cursor: wait; }
-    .save .skip { font: inherit; font-size: 13px; color: var(--faint); background: none; border: 0; padding: 8px 0 0; cursor: pointer; }
-    .save .err { color: #FF8FA3; font-size: 13px; margin-top: 8px; min-height: 0; }
-    .board { list-style: none; padding: 0; margin: 0; counter-reset: r; }
-    .board li { counter-increment: r; display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 15px; border-top: 1px solid rgba(255,255,255,.05); }
-    .board li:first-child { border-top: 0; }
-    .board li::before { content: counter(r); width: 22px; font-size: 13px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
-    .board li:nth-child(1)::before { content: '🥇'; } .board li:nth-child(2)::before { content: '🥈'; } .board li:nth-child(3)::before { content: '🥉'; }
-    .board .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .board .s { font-weight: 800; font-variant-numeric: tabular-nums; }
-    .board li.me { color: var(--lavender); }
-    #boardMsg { font-weight: 700; color: #fff; margin-bottom: 12px; }
-    /* Mail-opt-in onder het scorebord */
-    .sub { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); }
-    .sub[hidden], .sub form[hidden], .sub-open[hidden], .sub .done[hidden] { display: none; }
-    .sub-open { font: inherit; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; padding: 9px 14px; border-radius: 999px;
-      background: rgba(255,255,255,.06); border: 1px solid var(--glass-border); }
-    .sub-open:hover { border-color: rgba(167,139,250,.6); }
-    .sub .row { display: flex; gap: 8px; margin-top: 10px; }
-    .sub input[type=email] { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: #fff; padding: 10px 14px; border-radius: 999px;
-      background: rgba(255,255,255,.06); border: 1px solid var(--glass-border); outline: none; user-select: text; -webkit-user-select: text; }
-    .sub input[type=email]:focus { border-color: var(--lavender); }
-    .sub button[type=submit] { font: inherit; font-size: 14px; font-weight: 700; color: #fff; padding: 10px 16px; border: 0; border-radius: 999px; cursor: pointer;
-      background: linear-gradient(135deg, var(--purple), var(--lavender)); white-space: nowrap; }
-    .sub button[type=submit]:disabled { opacity: .5; cursor: wait; }
-    .sub .fine { font-size: 12px; color: var(--faint); margin-top: 8px; }
-    .sub .fine a { color: var(--muted); }
-    .sub .err { color: #FF8FA3; font-size: 13px; margin-top: 6px; }
-    .sub .done { font-weight: 700; color: #fff; }
-    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    #boardMsg[hidden], #boardEmpty[hidden] { display: none; }
-
-    @media (max-width: 640px) {
-      .logo { height: 22px; }
-      .mail { font-size: 13px; padding: 8px 14px; }
-      .hero { justify-content: flex-start; padding-top: 12vh; }
-      .copy { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) { .orbs span, .label i { animation: none; } }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('kynetik-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Bedrijfsgegevens voor Google. TODO: adres, telefoon en socials invullen -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Kynetik",
+    "description": "Videoproductiebedrijf voor reels, bedrijfsfilms, testimonials en aftermovies, voor merken en bedrijven in heel Nederland.",
+    "url": "https://kynetik.nl",
+    "logo": "https://kynetik.nl/brand/icons/icon-512.png",
+    "image": "https://kynetik.nl/brand/social/og-image-1200x630.png",
+    "email": "info@kynetik.nl",
+    "vatID": "NL870343865B01",
+    "address": { "@type": "PostalAddress", "streetAddress": "Liendenlaan 51", "postalCode": "4006 CB", "addressLocality": "Tiel", "addressCountry": "NL" },
+    "areaServed": "NL",
+    "sameAs": ["https://www.instagram.com/kynetik.media/", "https://www.linkedin.com/company/kynetikmedia/"]
+  }
+  </script>
 </head>
 <body>
-  <div class="orbs" aria-hidden="true"><span></span><span></span></div>
-  <canvas id="c" aria-label="Speel met de bal: tik hem omhoog en houd hem hoog"></canvas>
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="nav-pill glass">
+      <a href="#top" class="logo" aria-label="Kynetik, naar boven"><span class="wordmark">kynet<span class="idot zip">ı</span>k</span></a>
+      <nav class="nav-links" aria-label="Hoofdmenu">
+        <a href="#feed">Werk</a>
+        <a href="#werkwijze">Werkwijze</a>
+        <a href="#prijs">Prijs</a>
+        <a href="#team">Over ons</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Wissel tussen donker en licht"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <a href="#contact" class="btn btn-primary">Even sparren?</a>
+      </div>
+    </div>
+  </header>
 
-  <div class="ui">
-    <header>
-      <svg class="logo" viewBox="6.55 -328 1363.45 427.2" role="img" aria-label="Kynetik">
-        <defs><linearGradient id="dot" gradientUnits="userSpaceOnUse" x1="921.48" y1="0" x2="1105.48" y2="0"><stop offset="0" stop-color="rgba(108,99,255,0)"/><stop offset=".4" stop-color="rgba(108,99,255,.55)"/><stop offset=".72" stop-color="#6C63FF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
-        <text x="0" y="0" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="400" letter-spacing="-22">kynetık</text>
-        <rect x="921.48" y="-312" width="184" height="68" rx="34" fill="url(#dot)"/>
-      </svg>
-      <a class="mail" href="mailto:info@kynetik.nl">info@kynetik.nl</a>
-    </header>
+  <main id="top">
 
+    <!-- ============ HERO: showreel als banner, tekst en knoppen erop ============
+         TODO: showreel-ID vervangen door de Kynetik-showreel -->
     <section class="hero">
-      <span class="label"><i></i>Coming soon</span>
-      <h1>We zijn nog even aan het <em>bouwen.</em></h1>
-      <p class="lead">Kynetik maakt video die beweegt. Onze site staat nog in de steigers. Kom snel terug, of mail ons gewoon.</p>
-    </section>
-
-    <footer>
-      <div class="footer-left">
-        <div class="game" aria-live="polite">
-          <span class="score" id="score">0</span>
-          <small id="hint"><b id="hintTop">Tik de bal</b><span id="hintRest"> en houd hem hoog.</span><br /><span id="lvl"></span>Record: <span id="best">0</span></small>
-          <div class="toast" id="toast"></div>
-        </div>
-        <button class="board-btn" id="boardBtn" type="button" aria-expanded="false" aria-controls="panel" hidden>🏆 Top 10</button>
-        <div class="panel" id="panel" role="dialog" aria-label="Highscores" hidden>
-          <form class="save" id="saveForm" hidden>
-            <p><b>Score <span id="saveScore">0</span>!</b> Zet je naam op het bord.</p>
-            <div class="row">
-              <input id="nameInput" name="name" maxlength="16" autocomplete="nickname" placeholder="Je naam" aria-label="Je naam" required />
-              <button type="submit" id="saveBtn">Opslaan</button>
+      <div class="wrap">
+        <div class="hero-banner">
+          <span class="hero-media" aria-hidden="true">
+            <img src="https://img.youtube.com/vi/XnMdfOGm2IY/maxresdefault.jpg" alt="" />
+            <span class="yt-wrap" data-yt="XnMdfOGm2IY" data-start="10" data-end="30"><span></span></span>
+          </span>
+          <span class="hero-scrim" aria-hidden="true"></span>
+          <div class="hero-content">
+            <span class="label">Videoproductie op locatie, in heel Nederland</span>
+            <h1>Video die mensen <span class="serif">raakt</span></h1>
+            <p class="hero-sub"><strong>Reels, bedrijfsfilms en testimonials waar mensen iets bij voelen.</strong> Eén shoot per maand, en daar halen we alle video's voor je kanalen uit.</p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-light btn-lg">Plan een strategiecall <span class="arrow">→</span></a>
+              <a href="#feed" class="btn btn-outline-light btn-lg">Bekijk ons werk</a>
             </div>
-            <p class="err" id="saveErr" role="alert"></p>
-            <button type="button" class="skip" id="skipBtn">Nee, bedankt</button>
-          </form>
-          <p id="boardMsg" hidden></p>
-          <h3>Top 10</h3>
-          <ol class="board" id="board"></ol>
-          <p id="boardEmpty" hidden>Nog niemand. Word jij de eerste?</p>
-          <div class="sub" id="sub">
-            <button type="button" class="sub-open" id="subOpen">🔔 Mail me als we live gaan</button>
-            <form id="subForm" hidden novalidate>
-              <p><b>Op de hoogte blijven?</b> We mailen je als we live gaan en als iemand je record verbreekt.</p>
-              <div class="row">
-                <input type="email" id="subEmail" placeholder="je@mail.nl" autocomplete="email" aria-label="Je mailadres" required />
-                <button type="submit" id="subBtn">Ja, graag</button>
-              </div>
-              <input type="text" name="website" id="subHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <p class="fine">Alleen hiervoor, nooit doorverkocht. Afmelden kan altijd. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
-              <p class="err" id="subErr" role="alert"></p>
-            </form>
-            <p class="done" id="subDone" hidden>Top, je hoort van ons! 💌</p>
           </div>
+          <button class="hero-play video-trigger" data-id="XnMdfOGm2IY" data-title="Kynetik showreel" data-group="showreel">
+            <i aria-hidden="true">▶</i>Showreel met geluid
+          </button>
         </div>
       </div>
-      <span class="copy">© 2026 Kynetik · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="algemene-voorwaarden.html" style="color:inherit">Algemene voorwaarden</a></span>
-    </footer>
+    </section>
+
+    <!-- ============ LOGO-TICKER ============
+         TODO: namen controleren en vervangen door echte logo's (svg) van klanten. -->
+    <section class="logos" aria-label="Merken waarvoor we filmden">
+      <div class="wrap"><p>Merken en organisaties waarvoor we filmden</p></div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="marquee-set"><img class="client-logo" src="brand/clients/eshgro.png" alt="eshgro" style="--h:30px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/rabobank-west-betuwe.png" alt="Rabobank West Betuwe" style="--h:38px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/hettich.png" alt="Hettich" style="--h:20px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/avri.png" alt="Avri" style="--h:58px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/bushido.png" alt="Bushido sportschool" style="--h:52px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/diabetes-fonds.png" alt="Diabetes Fonds" style="--h:44px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/regio-rivierenland.png" alt="Regio Rivierenland" style="--h:42px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/lewabo.png" alt="Lewabo tennisvereniging" style="--h:34px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/archipel.png" alt="Archipel" style="--h:30px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/han.png" alt="HAN University of Applied Sciences" style="--h:56px" loading="lazy" decoding="async"></div>
+          <div class="marquee-set" aria-hidden="true"><img class="client-logo" src="brand/clients/eshgro.png" alt="" style="--h:30px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/rabobank-west-betuwe.png" alt="" style="--h:38px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/hettich.png" alt="" style="--h:20px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/avri.png" alt="" style="--h:58px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/bushido.png" alt="" style="--h:52px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/diabetes-fonds.png" alt="" style="--h:44px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/regio-rivierenland.png" alt="" style="--h:42px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/lewabo.png" alt="" style="--h:34px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/archipel.png" alt="" style="--h:30px" loading="lazy" decoding="async"><img class="client-logo" src="brand/clients/han.png" alt="" style="--h:56px" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STANDPUNT ============ -->
+    <section id="aanpak" class="section statement-plain">
+      <div class="wrap">
+        <span class="label" data-reveal>Waar we voor staan</span>
+        <p class="statement-text">Mooie video's zijn er genoeg. Wij maken video die blijft hangen: <span class="key">beelden waar mensen iets bij voelen</span> en die ze onthouden.</p>
+        <p class="statement-more" data-reveal>Met de juiste mix van formats en kanalen, op elk moment in de klantreis.</p>
+      </div>
+    </section>
+
+    <!-- ============ REELS: telefoons die langzaam voorbij schuiven ============
+         TODO: vervang de ID's door echte verticale Kynetik-reels (YouTube Shorts). -->
+    <section id="feed" class="section tight-top reels">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="label" data-reveal>Werk</span>
+            <h2 data-split>Ons werk</h2>
+          </div>
+          <div class="feed-intro"><p data-reveal>Een paar video's die we gemaakt hebben. Tik op een video voor geluid.</p>
+          <a class="insta-link" href="https://www.instagram.com/kynetik.media/" target="_blank" rel="noopener" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Volg @kynetik.media op Instagram</a></div>
+        </div>
+      </div>
+      <div class="phones" data-reveal>
+        <div class="phones-track" id="phonesTrack">
+            <button class="phone video-trigger" data-id="Tvi7pBq8z2c" data-title="Groeien Zonder Grenzen" data-group="reels" data-aspect="16/9" aria-label="Speel Groeien Zonder Grenzen af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/Tvi7pBq8z2c/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="Tvi7pBq8z2c" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Groeien Zonder Grenzen · eventreel</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" data-id="Y9pSRyPXGec" data-title="Lewabo Lions" data-group="reels" data-aspect="16/9" aria-label="Speel Lewabo Lions af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/Y9pSRyPXGec/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="Y9pSRyPXGec" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Lewabo Lions · sportclub</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" data-id="R9off0-4eSI" data-title="Doorstroompunt" data-group="reels" data-aspect="16/9" aria-label="Speel Doorstroompunt af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/R9off0-4eSI/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="R9off0-4eSI" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Doorstroompunt · werkgever</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" data-id="xgZTbHzipRk" data-title="Green Office Rap" data-group="reels" data-aspect="16/9" aria-label="Speel Green Office Rap af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/xgZTbHzipRk/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="xgZTbHzipRk" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Green Office Rap · campagne</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" data-id="GTXB6iP84ek" data-title="Brand identity" data-group="reels" data-aspect="16/9" aria-label="Speel Brand identity af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/GTXB6iP84ek/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="GTXB6iP84ek" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Brand identity · merkverhaal</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" data-id="XnMdfOGm2IY" data-title="Showreel" data-group="reels" data-aspect="16/9" aria-label="Speel Showreel af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/XnMdfOGm2IY/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="XnMdfOGm2IY" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Showreel · showreel</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" tabindex="-1" aria-hidden="true" data-id="Tvi7pBq8z2c" data-title="Groeien Zonder Grenzen" data-group="reels" data-aspect="16/9" aria-label="Speel Groeien Zonder Grenzen af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/Tvi7pBq8z2c/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="Tvi7pBq8z2c" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Groeien Zonder Grenzen · eventreel</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" tabindex="-1" aria-hidden="true" data-id="Y9pSRyPXGec" data-title="Lewabo Lions" data-group="reels" data-aspect="16/9" aria-label="Speel Lewabo Lions af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/Y9pSRyPXGec/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="Y9pSRyPXGec" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Lewabo Lions · sportclub</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" tabindex="-1" aria-hidden="true" data-id="R9off0-4eSI" data-title="Doorstroompunt" data-group="reels" data-aspect="16/9" aria-label="Speel Doorstroompunt af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/R9off0-4eSI/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="R9off0-4eSI" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Doorstroompunt · werkgever</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" tabindex="-1" aria-hidden="true" data-id="xgZTbHzipRk" data-title="Green Office Rap" data-group="reels" data-aspect="16/9" aria-label="Speel Green Office Rap af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/xgZTbHzipRk/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="xgZTbHzipRk" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Green Office Rap · campagne</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" tabindex="-1" aria-hidden="true" data-id="GTXB6iP84ek" data-title="Brand identity" data-group="reels" data-aspect="16/9" aria-label="Speel Brand identity af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/GTXB6iP84ek/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="GTXB6iP84ek" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Brand identity · merkverhaal</span></span>
+                </span>
+              </span>
+            </button>
+            <button class="phone video-trigger" tabindex="-1" aria-hidden="true" data-id="XnMdfOGm2IY" data-title="Showreel" data-group="reels" data-aspect="16/9" aria-label="Speel Showreel af met geluid">
+              <span class="phone-screen">
+                <img src="https://img.youtube.com/vi/XnMdfOGm2IY/hqdefault.jpg" alt="" loading="lazy" />
+                <span class="yt-wrap" data-yt="XnMdfOGm2IY" data-lazy><span></span></span>
+                <span class="phone-ui" aria-hidden="true">
+                  <span class="phone-side"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+                  <span class="phone-cap"><b>@kynetik.media</b><span>Showreel · showreel</span></span>
+                </span>
+              </span>
+            </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DOELEN ============ -->
+    <section id="doelen" class="section tight-top">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="label" data-reveal>Doelen</span>
+            <h2 data-split>Elke video heeft één doel</h2>
+          </div>
+          <p data-reveal>Elke video koppelen we aan één van drie doelen. Zo weet je vooraf waar je voor betaalt en achteraf wat het heeft opgeleverd.</p>
+        </div>
+        <div class="goals">
+          <article class="goal" data-reveal>
+            <span class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+            <h3>Meer leads</h3>
+            <p>Video's waarmee de juiste mensen je vinden. Denk aan reels, shorts en ads.</p>
+            <p class="formats">Reels &amp; shorts · Paid social · Lead-magnets</p>
+          </article>
+          <article class="goal" data-reveal data-reveal-delay="1">
+            <span class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+            <h3>Hogere conversie</h3>
+            <p>Video die twijfel wegneemt op de plek waar iemand kiest: een klant die vertelt, een demo, een video op je pagina.</p>
+            <p class="formats">Testimonials · Productvideo · Landingspagina's</p>
+          </article>
+          <article class="goal" data-reveal data-reveal-delay="2">
+            <span class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/><path d="M5 21h14"/></svg></span>
+            <h3>Upsell en retentie</h3>
+            <p>Video's voor mensen die al klant zijn, zodat ze blijven en meer van je afnemen.</p>
+            <p class="formats">Onboarding · How-to's · Klantverhalen</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WERKWIJZE ============ -->
+    <section id="werkwijze" class="section band-purple">
+      <span class="band-mark band-mark-1" aria-hidden="true"></span><span class="band-mark band-mark-2" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="label" data-reveal>Werkwijze</span>
+            <h2 data-split>Hoe we te werk gaan</h2>
+          </div>
+          <p data-reveal>Vier stappen, van eerste kennismaking tot video's die klaarstaan om te posten. Je werkt de hele tijd direct met ons.</p>
+        </div>
+        <div class="timeline" id="timeline" data-reveal>
+          <div class="ruler" aria-hidden="true"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+          <div class="track">
+            <div class="clip surface" data-reveal><span class="clip-top"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3.3 14a2 2 0 0 1 3.4-2L7 13"/></svg><span class="clip-step">Stap 1</span></span><h3>Kennismaking</h3><p>Een vrijblijvende call van een half uur. We leren je bedrijf kennen en kijken wat je met video wilt bereiken.</p></div>
+            <div class="clip surface" data-reveal data-reveal-delay="1"><span class="clip-top"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg><span class="clip-step">Stap 2</span></span><h3>Strategie</h3><p>Een strategische sessie waarin we je doelen, doelgroep en kanalen bepalen. Je krijgt een contentkalender voor de komende maand.</p></div>
+            <div class="clip surface" data-reveal data-reveal-delay="2"><span class="clip-top"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg><span class="clip-step">Stap 3</span></span><h3>Shoot</h3><p>We schieten alle content voor de maand op locatie, in één draaidag. Kleine crew en eigen gear.</p></div>
+            <div class="clip surface" data-reveal data-reveal-delay="3"><span class="clip-top"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="clip-step">Stap 4</span></span><h3>Aanleveren</h3><p>Montage, captions en alle formaten. Je krijgt de video's klaar om te posten, met één revisieronde.</p></div>
+          </div>
+          <span class="playhead" id="playhead" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ============ PRIJSCALCULATOR ============
+         Bedragen staan in main.js (PRICE). -->
+    <section id="prijs" class="section tight-top">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="label" data-reveal>Prijs</span>
+            <h2 data-split>Wat kost het?</h2>
+          </div>
+          <p data-reveal>Kies hoe lang je met ons werkt en hoeveel video's je per maand wilt. Je ziet meteen ongeveer wat het kost. Een halfjaar scheelt 10%, een jaar 20%.</p>
+        </div>
+        <form class="calc surface" id="calc" data-reveal>
+          <div class="calc-inputs">
+            <div class="calc-row">
+              <div><span class="calc-name">Looptijd</span><span class="calc-hint">Hoe langer, hoe lager je maandprijs</span></div>
+              <div class="seg" role="radiogroup" aria-label="Looptijd">
+                <label><input type="radio" name="term" value="1"><span>Losse maand</span></label>
+                <label><input type="radio" name="term" value="6" checked><span>Halfjaar <em>−10%</em></span></label>
+                <label><input type="radio" name="term" value="12"><span>Jaar <em>−20%</em></span></label>
+              </div>
+            </div>
+            <div class="calc-row">
+              <div><span class="calc-name">Reels &amp; shorts</span><span class="calc-hint">9:16, tot 60 seconden</span></div>
+              <div class="stepper"><button type="button" data-step="-1" data-for="reels" aria-label="Minder reels">−</button><output id="reels" data-min="0" data-max="30">4</output><button type="button" data-step="1" data-for="reels" aria-label="Meer reels">+</button></div>
+            </div>
+            <div class="calc-row">
+              <div><span class="calc-name">Langere video's</span><span class="calc-hint">Testimonial, productvideo of brand film. Vanaf € 500, afhankelijk van lengte en opzet</span></div>
+              <div class="stepper"><button type="button" data-step="-1" data-for="long" aria-label="Minder langere video's">−</button><output id="long" data-min="0" data-max="10">0</output><button type="button" data-step="1" data-for="long" aria-label="Meer langere video's">+</button></div>
+            </div>
+            <div class="calc-row calc-extras">
+              <span class="calc-name">Extra's</span>
+              <div class="extras">
+                <label class="extra"><input type="checkbox" name="extra" value="social"><span class="extra-box"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="extra-text"><b>Social media beheer</b><small>Inplannen, posten en reageren · + € 100 per maand, met korting bij halfjaar of jaar</small></span></label>
+                <label class="extra"><input type="checkbox" name="extra" value="brandkit"><span class="extra-box"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="extra-text"><b>Brandkit</b><small>Logo, kleuren en templates voor je video's · gratis bij halfjaar of jaar, anders eenmalig € 100</small></span></label>
+              </div>
+            </div>
+            <div class="calc-row calc-incl">
+              <span class="calc-name">Altijd inbegrepen</span>
+              <ul>
+                <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Shoot van 2 uur op locatie</li>
+                <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Montage, captions en alle formaten</li>
+                <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Eén revisieronde</li>
+              </ul>
+            </div>
+          </div>
+          <div class="calc-result" aria-live="polite">
+            <span class="calc-label">Indicatie per maand</span>
+            <span class="calc-total" id="calcTotal">€ 0</span>
+            <span class="calc-sub" id="calcSub">excl. btw</span>
+            <span class="calc-sub" id="calcHours"></span>
+            <span class="calc-save" id="calcSave" hidden></span>
+            <span class="calc-sub" id="calcExtras" hidden></span>
+            <p class="calc-trial" id="calcTrial" hidden>De eerste maand is een vrijblijvende proefmaand. Stop je daarna, dan betaal je alleen die maand.</p>
+            <a href="#contact" class="btn btn-primary">Bespreek dit in een call <span class="arrow">→</span></a>
+            <small>Een indicatie. Na de strategiecall krijg je een vaste prijs.</small>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ HYROX-PROMO ============ -->
+    <section id="hyrox" class="section tight-top">
+      <div class="wrap">
+        <div class="promo surface" data-reveal>
+          <div class="promo-copy">
+            <span class="label">HYROX</span>
+            <h2>Doe je mee aan <span class="serif">HYROX?</span></h2>
+            <p>Wij filmen en fotograferen je race en maken er een volledig bewerkte film van, op een nummer naar keuze. Inclusief foto's en één revisiemoment.</p>
+            <p class="promo-price"><strong>€175</strong> excl. btw, vaste prijs</p>
+            <a href="hyrox.html" class="btn btn-primary btn-lg">Bekijk het pakket <span class="arrow">→</span></a>
+          </div>
+          <a class="promo-media" href="hyrox.html" aria-label="Bekijk het HYROX-pakket">
+            <img src="video/hyrox-promo.jpg" alt="Beeld uit een HYROX-film van Kynetik" loading="lazy" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OVER ONS ============
+         TODO: echte foto's (4:3) in .member-photo en de zin over Dante -->
+    <section id="team" class="section tight-top">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="label" data-reveal>Over ons</span>
+            <h2 data-split>Twee oprichters, één camera</h2>
+          </div>
+          <p data-reveal>Kynetik is opgericht door Djahmar en Dante. Je werkt altijd direct met ons, van eerste call tot laatste edit.</p>
+        </div>
+        <div class="team">
+          <article class="member surface" data-reveal>
+            <div class="member-photo"><span class="initials">DS</span><img class="member-img" src="brand/team/djahmar.jpg" alt="Djahmar Schoonheim" loading="lazy" decoding="async" onerror="this.remove()"><svg class="member-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7.5 6.5H4a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.5a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+            <div class="member-body">
+              <h3>Djahmar Schoonheim</h3>
+              <p class="member-role">Oprichter</p>
+              <p>Djahmar (27, uit Tiel) maakt al ruim tien jaar videocontent. Als kind maakte hij al shorts, eerst voor de lol, later als werk. Hij is content designer en marketeer: hij bedenkt het verhaal, filmt, monteert en kijkt wat het oplevert.</p>
+              <p>Bij Kynetik doet hij de strategie, de draaidag en de edit. Hij werkt het liefst direct met de ondernemer zelf, zodat de video klinkt als jouw bedrijf en niet als een bureau.</p>
+              <p class="member-links"><a href="https://www.instagram.com/djahmarschoonheim/" target="_blank" rel="noopener" aria-label="Djahmar op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</a><a href="https://www.linkedin.com/in/djahmar-schoonheim-320a58276/" target="_blank" rel="noopener" aria-label="Djahmar op LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a></p>
+            </div>
+          </article>
+          <article class="member surface" data-reveal>
+            <div class="member-photo"><span class="initials">DvU</span><img class="member-img" src="brand/team/dante.jpg" alt="Dante van Uden" loading="lazy" decoding="async" onerror="this.remove()"><svg class="member-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7.5 6.5H4a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.5a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+            <div class="member-body">
+              <h3>Dante van Uden</h3>
+              <p class="member-role">Oprichter</p>
+              <p>Dante (24, uit Tiel) deed Technische Informatica, Communication &amp; Multimedia Design, Sportkunde en Ondernemende Leefstijlcoaching. Sinds een jaar filmt en monteert hij, vooral voor sport en social media, onder meer de Ultra Murph Challenge van Boas Titaley.</p>
+              <p>Bij Sportschool Bushido in Tiel werkt hij al 2,5 jaar aan de balie en achter de schermen aan content, strategie, foto's en video. Hij denkt graag mee, ook als je nog niet precies weet wat je wilt.</p>
+              <p class="member-quote">Bijna elk idee is te vertalen naar beeld. Je moet alleen even anders durven denken.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STRATEGIECALL + FAQ ============ -->
+    <section id="contact" class="section tight-top">
+      <div class="wrap">
+        <div class="cta-panel glass" data-reveal>
+          <div class="cta-main">
+            <span class="label">Strategiecall</span>
+            <h2>Plan een gratis strategiecall</h2>
+            <p>Een half uur, vrijblijvend. We kijken naar je doelen en vertellen eerlijk welke video's en kanalen het meeste opleveren.</p>
+            <ul class="call-points">
+              <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Je doel scherp: leads, conversie of upsell</li>
+              <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Welke formats en kanalen daarbij passen</li>
+              <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Direct met Djahmar en Dante, zonder accountmanager ertussen</li>
+            </ul>
+            <p class="cta-alt">Liever eerst mailen? <a href="contact.html">Neem contact op</a></p>
+          </div>
+          <!-- Cal.com-agenda (kynetik/kennismaking), geladen onderaan de pagina -->
+          <div class="cal-home" id="cal-home">
+            <div class="cal-fallback">
+              <p>De agenda wordt geladen…</p>
+              <p>Lukt het niet? <a href="https://cal.com/kynetik/kennismaking" target="_blank" rel="noopener">Open de agenda op Cal.com</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Instagram-feed via api/instagram.php (zie docs/instagram-feed.md) -->
+        <div class="insta" id="insta" data-reveal>
+          <div class="insta-head">
+            <a class="insta-profile" href="https://www.instagram.com/kynetik.media/" target="_blank" rel="noopener">
+              <span class="insta-avatar"><img src="brand/icoon-k/kynetik-k-paars.svg" alt=""></span>
+              <span><strong>@kynetik.media</strong><small>Nieuwste posts, rechtstreeks van Instagram</small></span>
+            </a>
+            <a class="btn btn-primary" href="https://www.instagram.com/kynetik.media/" target="_blank" rel="noopener">Volg ons</a>
+          </div>
+          <div class="insta-grid" id="instaGrid" aria-live="polite">
+            <span class="insta-tile is-skeleton"></span><span class="insta-tile is-skeleton"></span><span class="insta-tile is-skeleton"></span><span class="insta-tile is-skeleton"></span><span class="insta-tile is-skeleton"></span>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-aside" data-reveal>
+            <span class="label">FAQ</span>
+            <h2 class="faq-title">Veelgestelde vragen</h2>
+            <p>Staat je vraag er niet tussen? Stel hem gerust in de call of per mail.</p>
+            <a class="faq-mail" href="mailto:info@kynetik.nl"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@kynetik.nl</a>
+          </div>
+        <div class="faq" data-reveal>
+          <!-- TODO: prijsindicatie en doorlooptijd invullen zodra die vaststaan -->
+          <details>
+            <summary>Wat kost een video?</summary>
+            <p>Een losse maand met 4 reels kost €450 excl. btw, inclusief shoot, montage en een revisieronde. Elke extra reel kost €75, een langere video vanaf €500, afhankelijk van lengte, opzet en edit. Social media beheer kan erbij voor €100 per maand, met dezelfde korting bij een halfjaar of jaar. Met een halfjaar- of jaarcontract betaal je 10 tot 20% minder per maand. Met de <a href="#prijs">calculator</a> reken je je eigen maand uit. Na de strategiecall krijg je een voorstel met een vaste prijs, zodat je vooraf weet waar je aan toe bent.</p>
+          </details>
+          <details>
+            <summary>Zit ik meteen vast aan een contract?</summary>
+            <p>Nee. Bij een halfjaar- of jaarcontract is de eerste maand een vrijblijvende proefmaand. Bevalt het niet, dan stop je en betaal je alleen die maand.</p>
+          </details>
+          <details>
+            <summary>Hoe lang duurt het?</summary>
+            <p>In de strategiecall spreken we een planning af, van draaidag tot oplevering.</p>
+          </details>
+          <details>
+            <summary>Waar filmen jullie?</summary>
+            <p>Op locatie, in heel Nederland. Bij jou op kantoor, in de winkel of op je event.</p>
+          </details>
+          <details>
+            <summary>In welke formaten lever je op?</summary>
+            <p>In elk formaat dat je nodig hebt: 9:16 voor reels en stories, 1:1 voor de feed en 16:9 voor je website en YouTube. Met montage, kleur, geluid en captions.</p>
+          </details>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============
+       Echte tekst voor vindbaarheid. TODO: adres, telefoon, KvK, BTW en socials invullen. -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo" aria-label="Kynetik, naar home"><span class="wordmark">kynet<span class="idot">ı</span>k</span></a>
+          <p>Kynetik maakt video's voor merken en bedrijven: reels, brand films, testimonials en aftermovies. Van idee en draaidag tot montage.</p>
+          <address>
+            Kynetik<br>
+            Liendenlaan 51<br>
+            4006 CB Tiel<br>
+            <a href="mailto:info@kynetik.nl">info@kynetik.nl</a>
+          </address>
+        </div>
+        <div>
+          <h2 class="footer-h">Diensten</h2>
+          <ul>
+            <li>Reels &amp; shorts</li>
+            <li>Bedrijfsfilm &amp; brand film</li>
+            <li>Testimonial video's</li>
+            <li>Aftermovies &amp; eventvideo</li>
+            <li><a href="hyrox.html">HYROX-film</a></li>
+            <li>Productvideo's</li>
+            <li>Social media ads</li>
+            <li>Videostrategie</li>
+          </ul>
+        </div>
+        <nav aria-label="Kynetik">
+          <h2 class="footer-h">Kynetik</h2>
+          <ul>
+            <li><a href="index.html#feed">Werk</a></li>
+            <li><a href="index.html#werkwijze">Werkwijze</a></li>
+            <li><a href="index.html#team">Over ons</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#contact">Plan een strategiecall</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="footer-h">Volg ons</h2>
+          <ul>
+            <li><a href="https://www.instagram.com/kynetik.media/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/kynetikmedia/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+          <h2 class="footer-h" style="margin-top:28px">Werkgebied</h2>
+          <p>Videoproductie op locatie, in heel Nederland.</p>
+        </div>
+      </div>
+      <div class="footer-row">
+        <span>© <span data-year>2026</span> Kynetik vof · KvK 42240062 · BTW NL870343865B01</span>
+        <span class="footer-legal"><a href="privacy.html">Privacyverklaring</a><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="#" data-cookie-settings>Cookie-instellingen</a><a href="#top">Terug naar boven</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <div class="lb-inner">
+      <div class="lb-top"><span class="lb-title" id="lbTitle"></span><button class="lb-btn" id="lbClose">Sluit</button></div>
+      <div class="lb-frame"><iframe id="lbFrame" title="Video" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="lb-bottom"><button class="lb-btn" id="lbPrev">← Vorige</button><span class="lb-count" id="lbCount"></span><button class="lb-btn" id="lbNext">Volgende →</button></div>
+    </div>
   </div>
 
+  <script src="main.js"></script>
+
+  <!-- ============ CAL.COM: agenda in de sectie Strategiecall + zwevende pill rechtsonder ============ -->
   <script>
-  (function () {
-    var c = document.getElementById('c'), x = c.getContext('2d');
-    var scoreEl = document.getElementById('score'), bestEl = document.getElementById('best'),
-        hintEl = document.getElementById('hint'), toast = document.getElementById('toast');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var W, H, dpr, R;
-    var b = { x: 0, y: 0, vx: 0, vy: 0, rest: true };
-    var trail = [], score = 0, best = 0, kicks = 0, toastT;
-    var R0, lastKick = 0, wind = 0, windT = 0, dashT = 0, streaks = [];
-    var lvlEl = document.getElementById('lvl');
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 
-    /* ---------- Moeilijkheid: hoe hoger je score, hoe pittiger ----------
-       Level 1 (0-4)   rustig
-       Level 2 (5-9)   bal valt steeds sneller
-       Level 3 (10-14) bal wordt kleiner
-       Level 4 (15-24) wind die van richting wisselt
-       Level 5 (25+)   chaos: de bal schiet af en toe zelf opzij */
-    function level(n) { return n < 5 ? 1 : n < 10 ? 2 : n < 15 ? 3 : n < 25 ? 4 : 5; }
-    function gMul(n) { return 1 + Math.min(n, 40) * 0.02; }                        // tot 1,8x zwaartekracht
-    function sizeMul(n) { return n < 10 ? 1 : Math.max(0.6, 1 - (n - 9) * 0.025); } // tot 60% van de grootte
-    function hitMul(n) { return Math.max(1.35, 1.9 - n * 0.02); }                  // tikvlak krimpt mee
-    function showLevel() { var l = level(score); lvlEl.textContent = score > 0 && l > 1 ? 'Level ' + l + ' · ' : ''; }
-
-    try { best = +localStorage.getItem('kynetik-best') || 0; } catch (e) {}
-    bestEl.textContent = best;
-
-    var lines = {
-      1: 'Lekker!', 3: 'Ja, je hebt hem!', 5: 'Level 2: hij wordt sneller ⚡', 10: 'Level 3: kleinere bal 👀',
-      15: 'Level 4: wind! 🌬️', 20: 'Twintig. Kom je bij ons werken?', 25: 'Level 5: chaos 🌀',
-      35: 'Oké, dit is indrukwekkend.', 50: 'Legende. Mail ons je score.'
-    };
-    var fails = ['Oeps.', 'Nog een keer!', 'Bijna!', 'De bal wint deze ronde.'];
-
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth; H = window.innerHeight;
-      c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      R0 = Math.max(26, Math.min(46, Math.min(W, H) * 0.045));
-      R = R0 * sizeMul(score);
-      if (b.rest) place();
-    }
-    function floor() { return H - R - (W < 640 ? 110 : 120); }
-    function place() { b.x = W < 640 ? W * 0.72 : W * 0.78; b.y = floor(); b.vx = 0; b.vy = 0; }
-
-    function say(t, ms) {
-      if (!document.getElementById('panel').hidden) return; // paneel open: geen ballon eroverheen
-      toast.textContent = t; toast.classList.add('show');
-      clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('show'); }, ms || 1100);
-    }
-    function setScore(n) {
-      score = n; scoreEl.textContent = n;
-      scoreEl.classList.add('pop'); setTimeout(function () { scoreEl.classList.remove('pop'); }, 140);
-      if (n > best) { best = n; bestEl.textContent = best; try { localStorage.setItem('kynetik-best', best); } catch (e) {} }
-    }
-
-    function hit(px, py) { var dx = px - b.x, dy = py - b.y, r = R * hitMul(score); return dx * dx + dy * dy < r * r; }
-
-    function kick(px) {
-      var t = performance.now();
-      if (t - lastKick < 220) return; // geen dubbeltik-trucjes
-      lastKick = t;
-      var off = (b.x - px) / R, s = Math.sqrt(gMul(score + 1)); // tik je links, dan gaat hij naar rechts
-      var spread = 120 + Math.min(score, 30) * 12;                // hogere score = grilliger
-      b.vx = off * 260 + (Math.random() - .5) * spread;
-      b.vy = -Math.min(H * 1.25, 900 + Math.random() * 120) * s;  // zelfde hoogte, maar sneller
-      setScore(score + 1);
-      if (score === 1) newRun();
-      if (score === 15) { wind = Math.random() < .5 ? -1 : 1; windT = 3; }
-      if (score === 25) dashT = 1.5;
-      b.rest = false; kicks++;
-      if (lines[score]) say(lines[score], score % 5 === 0 && score <= 25 ? 1800 : 1100);
-      showLevel();
-      if (kicks === 1) { document.getElementById('hintTop').textContent = 'Niet laten vallen!'; document.getElementById('hintRest').textContent = ''; }
-    }
-
-    function down(e) {
-      var p = e.touches ? e.touches[0] : e;
-      if (hit(p.clientX, p.clientY)) { e.preventDefault(); kick(p.clientX); }
-    }
-    c.addEventListener('pointerdown', down);
-    c.addEventListener('pointermove', function (e) { c.classList.toggle('over-ball', hit(e.clientX, e.clientY)); });
-    window.addEventListener('resize', size);
-
-    var last = performance.now(), idle = 0;
-    function step(now) {
-      var dt = Math.min(.033, (now - last) / 1000); last = now;
-      // balgrootte glijdt mee met het level
-      R += (R0 * sizeMul(score) - R) * Math.min(1, dt * 4);
-      var lv = level(score);
-      // wind (level 4+): duwt opzij en draait om de paar seconden
-      if (lv >= 4) {
-        windT -= dt;
-        if (windT <= 0) { wind = -wind || 1; windT = 2.5 + Math.random() * 1.8; say(wind > 0 ? 'Wind →' : '← Wind', 900); }
-      } else wind = 0;
-      if (!b.rest) {
-        b.vy += 1900 * gMul(score) * dt;
-        if (wind) b.vx += wind * Math.min(460, 200 + (score - 15) * 12) * dt;
-        // chaos (level 5): af en toe schiet hij zelf opzij
-        if (lv >= 5) {
-          dashT -= dt;
-          if (dashT <= 0) { b.vx += (Math.random() < .5 ? -1 : 1) * (260 + Math.random() * 160); dashT = 1.6 + Math.random() * 1.8; }
-        }
-        b.x += b.vx * dt; b.y += b.vy * dt;
-        if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx) * .8; }
-        if (b.x > W - R) { b.x = W - R; b.vx = -Math.abs(b.vx) * .8; }
-        if (b.y < R) { b.y = R; b.vy = Math.abs(b.vy) * .5; }
-        var f = floor();
-        if (b.y > f) {
-          b.y = f;
-          if (Math.abs(b.vy) > 260) {
-            if (score > 0) {
-              var final = score;
-              score = 0; scoreEl.textContent = 0; showLevel(); dashT = 2;
-              if (!offerSave(final)) say(final >= 3 ? 'Score: ' + final + '. ' + fails[Math.random() * fails.length | 0] : fails[Math.random() * fails.length | 0]);
-            }
-            b.vy = -b.vy * .42; b.vx *= .7;
-          } else { b.vy = 0; b.vx *= .9; if (Math.abs(b.vx) < 8) { b.rest = true; b.vx = 0; } }
-        }
-      } else if (!reduce) {
-        // Even wiebelen in rust: "speel met me"
-        idle += dt;
-        if (kicks === 0 && idle > 2.2) { b.vy = -380; b.rest = false; idle = 0; }
-      }
-
-      trail.push({ x: b.x, y: b.y }); if (trail.length > 14) trail.shift();
-      draw();
-      requestAnimationFrame(step);
-    }
-
-    function draw() {
-      x.clearRect(0, 0, W, H);
-      // windstrepen
-      if (wind) {
-        while (streaks.length < 14) streaks.push({ x: Math.random() * W, y: Math.random() * H, l: 40 + Math.random() * 90, v: 500 + Math.random() * 500 });
-        x.strokeStyle = 'rgba(167,139,250,.18)'; x.lineWidth = 2; x.lineCap = 'round';
-        x.beginPath();
-        streaks.forEach(function (s) {
-          s.x += wind * s.v / 60;
-          if (s.x > W + s.l) s.x = -s.l; if (s.x < -s.l) s.x = W + s.l;
-          x.moveTo(s.x, s.y); x.lineTo(s.x - wind * s.l, s.y);
-        });
-        x.stroke();
-      } else streaks.length = 0;
-      // vloer-schaduw
-      var f = floor(), h = Math.max(0, Math.min(1, (f - b.y) / (H * .6)));
-      x.fillStyle = 'rgba(108,99,255,' + (.28 * (1 - h)) + ')';
-      x.beginPath(); x.ellipse(b.x, f + R + 6, R * (1.1 - h * .5), R * .22 * (1 - h * .5), 0, 0, Math.PI * 2); x.fill();
-
-      // staart: de beweging van het beeldmerk
-      var t0 = trail[0], speed = Math.hypot(b.vx, b.vy);
-      if (t0 && speed > 40) {
-        var g = x.createLinearGradient(t0.x, t0.y, b.x, b.y);
-        g.addColorStop(0, 'rgba(108,99,255,0)'); g.addColorStop(.6, 'rgba(108,99,255,.5)'); g.addColorStop(1, 'rgba(108,99,255,.95)');
-        x.strokeStyle = g; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = R * 1.2;
-        x.beginPath(); x.moveTo(t0.x, t0.y);
-        for (var i = 1; i < trail.length; i++) x.lineTo(trail[i].x, trail[i].y);
-        x.stroke();
-      }
-      // gloed + bal
-      var glow = x.createRadialGradient(b.x, b.y, R * .6, b.x, b.y, R * 2.6);
-      glow.addColorStop(0, 'rgba(167,139,250,.35)'); glow.addColorStop(1, 'rgba(167,139,250,0)');
-      x.fillStyle = glow; x.beginPath(); x.arc(b.x, b.y, R * 2.6, 0, Math.PI * 2); x.fill();
-      var bg = x.createRadialGradient(b.x - R * .35, b.y - R * .35, R * .1, b.x, b.y, R * 1.1);
-      bg.addColorStop(0, '#D6CCFE'); bg.addColorStop(.5, '#A78BFA'); bg.addColorStop(1, '#6C63FF');
-      x.fillStyle = bg; x.beginPath(); x.arc(b.x, b.y, R, 0, Math.PI * 2); x.fill();
-    }
-
-    /* ---------- Highscores (api/scores.php op de server) ---------- */
-    var API = 'api/scores.php', apiOk = false, top = [], token = null, pending = null;
-    var panel = document.getElementById('panel'), boardBtn = document.getElementById('boardBtn'),
-        boardEl = document.getElementById('board'), emptyEl = document.getElementById('boardEmpty'),
-        form = document.getElementById('saveForm'), nameIn = document.getElementById('nameInput'),
-        saveBtn = document.getElementById('saveBtn'), errEl = document.getElementById('saveErr'),
-        msgEl = document.getElementById('boardMsg');
-    var touch = window.matchMedia('(pointer: coarse)').matches;
-
-    try { nameIn.value = localStorage.getItem('kynetik-name') || ''; } catch (e) {}
-
-    function api(opts, qs) {
-      return fetch(API + (qs || ''), opts).then(function (r) { return r.json(); });
-    }
-    function render(list, me) {
-      top = list || [];
-      boardEl.textContent = '';
-      top.forEach(function (row) {
-        var li = document.createElement('li'), n = document.createElement('span'), s = document.createElement('span');
-        n.className = 'n'; n.textContent = row.name; s.className = 's'; s.textContent = row.score;
-        if (me && row.name.toLowerCase() === me.toLowerCase()) li.className = 'me';
-        li.appendChild(n); li.appendChild(s); boardEl.appendChild(li);
+    (function () {
+      var CAL_LINK = "kynetik/kennismaking";
+      var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      Cal("init", "kennismaking", { origin: "https://app.cal.com" });
+      Cal.ns.kennismaking("inline", {
+        elementOrSelector: "#cal-home",
+        calLink: CAL_LINK,
+        layout: "month_view",
+        config: { layout: "month_view", theme: theme }
       });
-      emptyEl.hidden = top.length > 0;
-    }
-    function openPanel(open) {
-      panel.hidden = !open; boardBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (!open) { form.hidden = true; pending = null; msgEl.hidden = true; }
-    }
-    function qualifies(n) { return n >= 3 && (top.length < 10 || n > top[top.length - 1].score); }
+      Cal.ns.kennismaking("floatingButton", {
+        calLink: CAL_LINK,
+        config: { layout: "month_view", theme: theme },
+        buttonText: "Even sparren?",
+        buttonPosition: "bottom-right",
+        buttonColor: "#574EE6",
+        buttonTextColor: "#FFFFFF"
+      });
+      Cal.ns.kennismaking("ui", {
+        theme: theme,
+        hideEventTypeDetails: false,
+        layout: "month_view",
+        cssVarsPerTheme: { light: { "cal-brand": "#574EE6" }, dark: { "cal-brand": "#6C63FF" } }
+      });
 
-    function newRun() {
-      token = null;
-      if (!apiOk) return;
-      api({}, '?token=1').then(function (d) { if (d.ok) token = d.token; }).catch(function () {});
-    }
-    function offerSave(n) {
-      if (!apiOk || !token || !qualifies(n)) return false;
-      pending = { score: n, token: token }; token = null;
-      document.getElementById('saveScore').textContent = n;
-      errEl.textContent = ''; form.hidden = false; openPanel(true);
-      if (!touch) nameIn.focus();
-      return true;
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!pending) return;
-      var name = nameIn.value.trim();
-      saveBtn.disabled = true; errEl.textContent = '';
-      api({ method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name: name, score: pending.score, token: pending.token }) })
-        .then(function (d) {
-          if (!d.ok) { errEl.textContent = d.error || 'Opslaan lukte niet'; return; }
-          try { localStorage.setItem('kynetik-name', name); } catch (e) {}
-          render(d.top, name);
-          savedName = name; savedScore = pending.score;
-          form.hidden = true; pending = null;
-          openSub();
-          msgEl.textContent = d.kept ? 'Je record staat al hoger 💪' : d.rank === 1 ? 'Nummer 1! 🏆' : 'Je staat op #' + d.rank + '!';
-          msgEl.hidden = false;
-        })
-        .catch(function () { errEl.textContent = 'Geen verbinding, probeer het zo opnieuw'; })
-        .then(function () { saveBtn.disabled = false; });
-    });
-    /* ---------- Mail-opt-in: alleen als de bezoeker het zelf invult en verstuurt ---------- */
-    var SUB_API = 'api/subscribe.php', savedName = '', savedScore = 0;
-    var subBox = document.getElementById('sub'), subOpen = document.getElementById('subOpen'),
-        subForm = document.getElementById('subForm'), subEmail = document.getElementById('subEmail'),
-        subBtn = document.getElementById('subBtn'), subErr = document.getElementById('subErr'),
-        subDone = document.getElementById('subDone');
-    var subscribed = false;
-    try { subscribed = localStorage.getItem('kynetik-sub') === '1'; } catch (e) {}
-    if (subscribed) subBox.hidden = true;
-
-    function openSub() {
-      if (subscribed) return;
-      subOpen.hidden = true; subForm.hidden = false; subErr.textContent = '';
-    }
-    subOpen.addEventListener('click', function () { openSub(); if (!touch) subEmail.focus(); });
-    subForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = subEmail.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { subErr.textContent = 'Dat mailadres klopt niet helemaal'; return; }
-      subBtn.disabled = true; subErr.textContent = '';
-      fetch(SUB_API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, name: savedName, score: savedScore, consent: true, website: document.getElementById('subHp').value }) })
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (!d.ok) { subErr.textContent = d.error || 'Aanmelden lukte niet'; return; }
-          subscribed = true;
-          try { localStorage.setItem('kynetik-sub', '1'); } catch (e) {}
-          subForm.hidden = true; subDone.hidden = false;
-          subDone.textContent = d.already ? 'Je stond er al op. Tot snel! 💌' : 'Top, je hoort van ons! 💌';
-        })
-        .catch(function () { subErr.textContent = 'Geen verbinding, probeer het zo opnieuw'; })
-        .then(function () { subBtn.disabled = false; });
-    });
-
-    document.getElementById('skipBtn').addEventListener('click', function () { openPanel(false); });
-    boardBtn.addEventListener('click', function () { openPanel(panel.hidden); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) openPanel(false); });
-
-    api({}).then(function (d) {
-      if (!d.ok) return;
-      apiOk = true; render(d.top); boardBtn.hidden = false;
-    }).catch(function () { /* geen server (bv. lokaal): spel werkt gewoon zonder scorebord */ });
-
-    size(); requestAnimationFrame(step);
-  })();
+      // De pill verdwijnt zolang de agenda zelf in beeld is
+      var section = document.getElementById('contact');
+      if (section && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          var pill = document.querySelector('cal-floating-button');
+          if (pill) pill.style.display = entries[0].isIntersecting ? 'none' : '';
+        }, { threshold: 0.15 }).observe(section);
+      }
+    })();
   </script>
 </body>
 </html>

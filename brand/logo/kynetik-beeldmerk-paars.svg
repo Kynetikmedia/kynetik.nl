@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><title>Kynetik beeldmerk</title><defs><linearGradient id="tail" x1="0" x2="1"><stop offset="0" stop-color="#6C63FF" stop-opacity="0"/><stop offset="1" stop-color="#6C63FF"/></linearGradient></defs>
+  <rect x="2" y="23" width="48" height="18" rx="9" fill="url(#tail)"/><circle cx="46" cy="32" r="15" fill="#A78BFA"/></svg>

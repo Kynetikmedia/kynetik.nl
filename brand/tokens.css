@@ -1,0 +1,42 @@
+/* Kynetik design tokens — plak dit in elk project dat de huisstijl nodig heeft.
+   Fonts: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1 */
+:root {
+  --k-purple: #6C63FF;
+  --k-lavender: #A78BFA;
+  --k-gradient: linear-gradient(135deg, #6C63FF, #A78BFA);
+
+  --k-sans: 'Inter', system-ui, sans-serif;
+  --k-serif: 'Instrument Serif', Georgia, serif;
+
+  --k-radius-pill: 999px;
+  --k-radius-xl: 36px;
+  --k-radius-lg: 28px;
+  --k-radius-md: 20px;
+
+  --k-glass-blur: blur(22px) saturate(170%);
+  --k-ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* donker (standaard) */
+  --k-bg: #0F0F0F;
+  --k-text: #FFFFFF;
+  --k-muted: rgba(255, 255, 255, .64);
+  --k-faint: rgba(255, 255, 255, .38);
+  --k-accent-text: #A39DFF;
+  --k-line: rgba(255, 255, 255, .10);
+  --k-glass: rgba(255, 255, 255, .055);
+  --k-glass-strong: rgba(255, 255, 255, .10);
+  --k-glass-border: rgba(255, 255, 255, .13);
+  --k-glass-hi: rgba(255, 255, 255, .22);
+}
+[data-theme="light"] {
+  --k-bg: #F7F7FC;
+  --k-text: #111827;
+  --k-muted: #545B6A;
+  --k-faint: #8C92A0;
+  --k-accent-text: #5148E8;
+  --k-line: rgba(17, 24, 39, .08);
+  --k-glass: rgba(255, 255, 255, .55);
+  --k-glass-strong: rgba(255, 255, 255, .78);
+  --k-glass-border: rgba(255, 255, 255, .95);
+  --k-glass-hi: #FFFFFF;
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6.55 -328 1363.45 427.2" width="1363.45" height="427.2">
+  <title>Kynetik</title>
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@800&amp;display=swap');</style>
+    <linearGradient id="dot" gradientUnits="userSpaceOnUse" x1="921.48" y1="0" x2="1105.48" y2="0">
+      <stop offset="0" stop-color="rgba(17,24,39,0)"/><stop offset=".4" stop-color="rgba(17,24,39,.5)"/><stop offset=".72" stop-color="#111827"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <text x="0" y="0" fill="#111827" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="400" letter-spacing="-22">kynetık</text>
+  <rect x="921.48" y="-312" width="184" height="68" rx="34" fill="url(#dot)"/>
+</svg>
